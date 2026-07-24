@@ -18,6 +18,7 @@ Live (non-defanged) values for direct SIEM / TIP ingest.
 | JSON field | `model` | Field carrying the base64-encoded stage-2 JavaScript |
 | Hosting | `tiiny.site` | Free static hosting, no registration required; disposable staging |
 | Method | HTTP GET via `axios` | Unauthenticated; no token or header gating observed |
+| URL | `https://app.notion.com/p/Rust-Skill-Test-38fc5eb718a58000bc3ee60dd711f408` | Assignment delivery page ("Rust Skill Test", Notion-hosted); contained the GitLab clone URLs |
 
 ## Code-hosting IOCs
 
@@ -35,10 +36,11 @@ Live (non-defanged) values for direct SIEM / TIP ingest.
 
 | Type | Indicator | Context |
 |---|---|---|
-| Recruiter persona | ⚠️ TODO | Record persona name and profile URL |
-| Contact platform | ⚠️ TODO | LinkedIn / Upwork / Telegram / email |
-| Stated role | ⚠️ TODO | |
-| Brand invoked | ⚠️ TODO | If a real company is named, confirm impersonation status before publishing |
+| Recruiter persona | `vimelyn fuentes` ("Vimelyn Fuentes") | LinkedIn display name; signs messages with capitalized form |
+| LinkedIn profile | `https://www.linkedin.com/in/ACoAAFpR9NQBfEGKFseknx8tI-mHdggID1recvQ` | Raw member-ID URL, no vanity slug — low-footprint / recently created account signal |
+| Contact platform | LinkedIn direct message | Initial contact 2026-07-15 |
+| Stated role | Recruiter (self-presented) | No title, company, or employer given |
+| Brand invoked | None | Product-only pitch ("hotel/accommodation booking web application"); `Job Description.pdf` (73 KB) also names no company |
 | Commit author | ⚠️ TODO | Not captured at `--depth 1`; re-clone with full history to extract |
 | Commit author email | ⚠️ TODO | Same |
 
@@ -52,7 +54,9 @@ Live (non-defanged) values for direct SIEM / TIP ingest.
 - **Error-path concealment:** dropper invoked from a `catch` block, reached by a request designed to fail
 - **Silent failure:** `.catch(error => { })` discards all errors, so a dead C2 produces no observable symptom
 - **Boring-name disguise:** payload file named `apiErrorHandler.js`
-- **Economic lure signals:** ⚠️ TODO — record compensation, crypto payment offers, benefits packaging per house style
+- **Economic lure signals:** salary expectation of "1.5k USDT more or less" (crypto-denominated) accepted instantly with "okay", no negotiation; no benefits, contract type, or start date ever discussed; no company named at any point
+- **Stack mismatch:** assignment announced as "a simple Rust test"; delivered repository is a JavaScript Express/React application containing no Rust
+- **Process inversion:** executable assignment gates all human contact — promised project-manager call never occurred before delivery; no video/audio interaction at any point
 
 ## Execution-chain IOCs
 

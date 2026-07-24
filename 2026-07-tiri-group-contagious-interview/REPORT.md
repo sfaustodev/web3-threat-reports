@@ -30,26 +30,28 @@ Stage-2 payload was not retrieved (out-of-scope for this static pass).
 
 ## 2. Initial Vector — Social Engineering
 
-**Channel:** ⚠️ TODO — record the platform (LinkedIn / Upwork / Telegram / email) used for initial contact
-**Threat actor handle:** ⚠️ TODO — record persona name and profile URL
-**Stated role:** ⚠️ TODO — recruiter / hiring manager / technical lead
-**Brand invoked:** ⚠️ TODO — record the company name given, or note that none was given
+**Channel:** LinkedIn direct message
+**Threat actor handle:** `vimelyn fuentes` (signs messages as "Vimelyn Fuentes") — profile `hxxps://www.linkedin[.]com/in/ACoAAFpR9NQBfEGKFseknx8tI-mHdggID1recvQ`. The profile URL is a raw member-ID path rather than a vanity slug, consistent with a recently created or low-footprint account.
+**Stated role:** recruiter (self-presented; no title, company, or employer given)
+**Brand invoked:** none. Neither the message thread nor the attached job description names a company — the pitch is product-only: an "innovative hotel/accommodation booking web application". A 73 KB `Job Description.pdf` was delivered on 2026-07-20; it likewise names no company.
 
 **Lure pattern observed:**
 
 - Assignment delivered as a Git repository rather than a specification document, requiring the candidate to run the project locally
-- ⚠️ TODO — compensation figures offered, and whether payment in USDT/ETH or other cryptocurrency was proposed
-- ⚠️ TODO — benefits packaging, contract type, stated urgency or deadline on the assignment
-- ⚠️ TODO — whether a video call was proposed, and whether the actor's identity was verifiable
-
-> **House-style note (per `CLAUDE.md`):** economic inconsistency arguments — above-market compensation, crypto-denominated salary, implausible global benefits from a small entity, part-time contractors receiving full benefits — are first-line social-engineering signals and must be documented when present. Complete this section from the message thread before publishing.
+- **Crypto-denominated salary accepted without negotiation.** The actor asked for a salary expectation; the target quoted "1.5k USDT more or less"; the actor replied "okay" and moved immediately to the hiring process. An opening pitch of "strong compensation" followed by instant acceptance of an arbitrary crypto-denominated figure is a first-line economic-inconsistency signal — the compensation discussion exists only to advance the script, because hiring is not the objective.
+- No benefits, contract type, or start date were ever discussed. The stated process — "test assignment → tech and final interview → offer" — puts the executable assignment before any human contact.
+- A call with "our project manager" was promised but never occurred before the assignment was delivered. No video or audio interaction took place at any point; the actor's identity is unverifiable.
+- **Stack mismatch.** The assignment was announced as "a simple Rust test". The delivered repository is a JavaScript Express/React application containing no Rust whatsoever — the actor is indifferent to the advertised stack because the repository's only function is execution on the target's host.
+- Urgency was mild rather than hard-deadline: the actor let the target choose a start time, but framed the test as "simple" to minimize the expectation of review, and gated all further process steps behind running it.
 
 **Delivery artifacts:**
 
 | Form | Value |
 |---|---|
-| SSH clone URL | `git@gitlab.com:tiri-group/assignment.git` |
-| HTTPS clone URL | `https://gitlab.com/tiri-group/assignment.git` |
+| Job description | `Job Description.pdf`, 73 KB, delivered via LinkedIn 2026-07-20 — no company named |
+| Assignment page | `hxxps://app.notion[.]com/p/Rust-Skill-Test-38fc5eb718a58000bc3ee60dd711f408` — Notion-hosted page titled "Rust Skill Test", delivered 2026-07-23 20:41 BRT |
+| SSH clone URL | `git@gitlab.com:tiri-group/assignment.git` — provided inside the Notion page |
+| HTTPS clone URL | `https://gitlab.com/tiri-group/assignment.git` — provided inside the Notion page |
 
 The repository was public at the time of analysis; cloning required no authentication. Publicly readable lure repositories are consistent with broad, low-friction distribution to multiple targets rather than a single tailored engagement.
 
@@ -257,5 +259,5 @@ Both cases sit in the same campaign cluster, which is unremarkable — that clus
 - **Stage-2 payload was not retrieved (out-of-scope for this static pass).** Contacting live attacker infrastructure from a research host risks attribution of the analyst and burns the observation. Retrieval, if pursued, belongs in a contained environment: Any.run, REMnux with INetSim for simulated network responses, or an air-gapped VM behind mitmproxy with full capture. The `index.json` endpoint should be treated as volatile — such deployments are commonly rotated or removed within days.
 - **Full commit history** was not obtained (`--depth 1` clone only). Author identity, email, and commit timezone from the complete history would materially improve attribution confidence.
 - **Upstream source identification** — the school management project appears to be a copy of an existing open-source repository. Identifying the original would establish exactly which files the actor added or modified, isolating the malicious delta.
-- **Infrastructure pivoting** — sibling `tiiny.site` deployments, other repositories under `tiri-group` or related GitLab groups, and reuse of the `model` JSON key across samples are open pivots.
-- **Social-engineering thread** — §2 requires completion from the message history before publication.
+- **Infrastructure pivoting** — sibling `tiiny.site` deployments, other repositories under `tiri-group` or related GitLab groups, reuse of the `model` JSON key across samples, and other Notion-hosted "Skill Test" pages following the same URL pattern are open pivots.
+- **`Job Description.pdf`** — the 73 KB attachment delivered via LinkedIn was not analyzed in this pass; document metadata (author, producer, creation timezone) is a potential attribution pivot.

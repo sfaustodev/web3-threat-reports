@@ -2,16 +2,17 @@
 
 All times approximate, in target's local timezone (BRT, UTC−3) unless noted.
 
-> ⚠️ **Incomplete.** Rows marked TODO must be filled from the message thread before publication. The analysis rows are confirmed.
+> Social-engineering rows completed 2026-07-24 from the LinkedIn message thread. Remaining TODO rows are the pending disclosure workflow.
 
 | Date / Time | Event |
 |---|---|
-| **⚠️ TODO** | Initial contact from recruiter persona. Record channel, persona name, and the pitch as delivered. |
-| **⚠️ TODO** | Role description provided. Record stated company, product, stack, and any compensation or benefits figures. |
-| **⚠️ TODO** | CV requested / submitted. Record which CV variant was sent. |
-| **⚠️ TODO** | Hiring process outlined. Record the number of stages and where the technical assessment sits. |
-| **⚠️ TODO** | Assessment proposed. Record framing, any stated time limit, and any urgency applied. |
-| **⚠️ TODO** | Lure repository delivered: `gitlab.com/tiri-group/assignment` (SSH and HTTPS clone URLs both provided). |
+| **2026-07-15** | Initial contact via LinkedIn DM from persona `vimelyn fuentes` ("Vimelyn Fuentes"). Pitch: "innovative hotel/accommodation booking web application", "strong compensation and interesting technical challenges". No company named. Target replied 19:29 expressing interest. |
+| **2026-07-20 05:15–05:17** | `Job Description.pdf` (73 KB) delivered — names no company. CV requested. |
+| **2026-07-21 19:13** | CV submitted (`Juan_Fausto_AI_Engineer.pdf` variant). |
+| **2026-07-21 20:26–21:51** | Salary expectation requested; target quoted "1.5k USDT more or less". |
+| **2026-07-22 05:16–05:18** | Figure accepted with a bare "okay" — no negotiation. Hiring process outlined: "test assignment → tech and final interview → offer". Assessment announced as "a simple Rust test" plus a promised call with "our project manager"; actor asks "When can you start the test?". |
+| **2026-07-23 09:37–15:16** | Scheduling exchange; no hard deadline imposed — actor lets target pick the start time. |
+| **2026-07-23 20:41** | Assignment delivered: Notion page "Rust Skill Test" (`hxxps://app.notion[.]com/p/Rust-Skill-Test-38fc5eb718a58000bc3ee60dd711f408`) containing the GitLab clone URLs for `gitlab.com/tiri-group/assignment` (SSH and HTTPS). Delivered artifact is a JavaScript project — no Rust. |
 | **2026-07-24** | Target flagged the repository as suspicious **before executing anything**. Initial triage of `backend/package.json` noted the deprecated unused `request` dependency and a project scale inconsistent with the stated commit count. |
 | **2026-07-24** | **Static analysis performed** in an isolated container. Shallow clone (`--depth 1`); no `npm install`, no `node`, no lifecycle scripts executed. |
 | **2026-07-24** | Dropper identified at `backend/src/utils/apiErrorHandler.js`. C2 URL recovered from the embedded base64 literal. |
@@ -24,16 +25,13 @@ All times approximate, in target's local timezone (BRT, UTC−3) unless noted.
 
 ## Communication style observations
 
-> ⚠️ **TODO** — complete from the message thread. Prompts below, following the April 2026 case format; delete any that do not apply.
-
-- English fluency and whether second-language patterns are present
-- Response cadence and active hours (a consistent window inconsistent with the actor's stated location is a signal)
-- Whether a video or audio call was ever proposed, and whether one occurred
-- Whether the company was named directly, or only implied through product description
-- Whether the stated product matches the named company's actual product
-- Whether the actor pushed back, adapted, or repeated the script after the target identified as security-aware
-- Whether urgency was applied to the assessment ("30 minutes", "by tomorrow") to discourage review
-- Whether the actor followed up after the repository went unexecuted
+- **English:** functional but terse, with second-language patterns — article omission ("This is job description.", "This is test assignment."), stray punctuation (",." / "/" for "?"), formulaic transitions. No idiomatic register.
+- **Active hours (BRT, UTC−3):** actor messages cluster at 05:15–05:18 and 09:37 in the early morning, and 20:26–20:41 in the evening. The early-morning window corresponds to mid-afternoon/evening in UTC+8/+9 timezones; recorded as an observation, not an attribution claim.
+- **Calls:** a call with "our project manager" was promised but never proposed concretely and never occurred. No video or audio interaction at any point — identity never verifiable.
+- **Company:** never named directly; implied only through product description ("hotel/accommodation booking web application"). The attached job description also names none, so product-vs-company consistency cannot be checked — itself the signal.
+- **Urgency:** mild. No hard time limit; the actor let the target pick the start time. Pressure came from framing instead — "simple Rust test" minimizes review expectation, and the assignment gates every further process step.
+- **Script adherence:** message flow is rigidly sequential (pitch → JD → CV → salary → process → assignment), with minimal reaction to the target's answers; the instant "okay" to a crypto salary figure is characteristic of script over negotiation.
+- **Follow-up:** none observed as of 2026-07-24, with the repository unexecuted.
 
 ## Analyst notes
 
