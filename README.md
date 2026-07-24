@@ -26,6 +26,7 @@ All analysis is **static-only** unless explicitly noted. No payloads are retriev
 | Date | Case | Campaign | Status |
 |---|---|---|---|
 | 2026-04 | [`tirios-contagious-interview`](./2026-04-tirios-contagious-interview/) | Contagious Interview / Operation Dream Job (Lazarus / APT38) | Disclosed |
+| 2026-07 | [`tiri-group-contagious-interview`](./2026-07-tiri-group-contagious-interview/) | Contagious Interview / Operation Dream Job (Lazarus / APT38) | In progress |
 
 ---
 
