@@ -2,7 +2,7 @@
 
 All times approximate, in target's local timezone (BRT, UTC−3) unless noted.
 
-> Social-engineering rows completed 2026-07-24 from the LinkedIn message thread. Remaining TODO rows are the pending disclosure workflow.
+> Social-engineering rows completed 2026-07-24 from the LinkedIn message thread. Disclosure workflow completed 2026-07-24.
 
 | Date / Time | Event |
 |---|---|
@@ -18,10 +18,9 @@ All times approximate, in target's local timezone (BRT, UTC−3) unless noted.
 | **2026-07-24** | Dropper identified at `backend/src/utils/apiErrorHandler.js`. C2 URL recovered from the embedded base64 literal. |
 | **2026-07-24** | Trigger chain traced: `routes/v1.js` → `department-module.js` module-scope `initializeHandler()` → failing request → `catch` → dropper. Compromise confirmed to require only `npm start`. |
 | **2026-07-24** | IOCs extracted. Stage-2 payload **not** retrieved — out-of-scope for this static pass; C2 never contacted from the analysis host. |
-| **⚠️ TODO** | Abuse report submitted to GitLab. |
-| **⚠️ TODO** | Abuse report submitted to `tiiny.site`. |
-| **⚠️ TODO** | Coordinated disclosure to any impersonated party, per `DISCLOSURE.md`. |
-| **⚠️ TODO** | Public release of report; root README status updated to `Disclosed`. |
+| **2026-07-24** | Abuse reports submitted in parallel, per `DISCLOSURE.md` §3: GitLab (`tiri-group` group / `assignment` repo), `tiiny.site` (`chocolate-keri-49` deployment), LinkedIn Trust & Safety (`vimelyn fuentes` profile), and Notion ("Rust Skill Test" page). |
+| **2026-07-24** | Private-notification step (`DISCLOSURE.md` §1–2) not applicable: no company is named or impersonated anywhere in the thread, the job description, or the lure repository. |
+| **2026-07-24** | Public release. Root README status set to `Disclosed`. |
 
 ## Communication style observations
 

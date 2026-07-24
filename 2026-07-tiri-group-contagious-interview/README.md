@@ -1,7 +1,7 @@
 # 2026-07 — `tiri-group` GitLab Lure / Contagious Interview
 
 **Date observed:** July 24, 2026
-**Status:** ⚠️ TODO — set to `Disclosed` after the disclosure workflow completes
+**Status:** Disclosed — abuse reports filed 2026-07-24 (GitLab, `tiiny.site`, LinkedIn, Notion)
 **Campaign cluster:** Contagious Interview / Operation Dream Job
 **Attribution:** Lazarus Group / APT38 (DPRK-aligned) — TTP overlap, medium confidence
 
@@ -66,6 +66,6 @@ This repository already documents [`2026-04-tirios-contagious-interview`](../202
 
 That resemblance is recorded as a **tracking note, not a finding**. The delivery platform, hosting provider, and execution chain differ substantially between the two cases. See §6 of [`REPORT.md`](./REPORT.md) for the confidence assessment.
 
-## Acknowledgements
+## Disclosure
 
-⚠️ TODO — add coordinated-disclosure acknowledgements once the disclosure workflow in [`DISCLOSURE.md`](../DISCLOSURE.md) has been completed. If a real brand turns out to be impersonated here, note explicitly that it is a victim of impersonation, not a participant.
+The workflow in [`DISCLOSURE.md`](../DISCLOSURE.md) completed on 2026-07-24. No company is named or impersonated in this campaign — the private-notification step was not applicable. Abuse reports were submitted in parallel to GitLab (`tiri-group` / `assignment`), `tiiny.site` (`chocolate-keri-49`), LinkedIn Trust & Safety (persona profile), and Notion ("Rust Skill Test" page). If a brand association surfaces later — for example through the `tiri` / Tirios naming resemblance tracked in §6 of the report — the affected party is a victim of impersonation, not a participant.
